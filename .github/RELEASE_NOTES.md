@@ -1,5 +1,13 @@
 A small terminal-dwelling AI companion that runs a language model entirely on your own machine. By default, nothing you type is sent to a server — and as of v1.1.0 you can verify that, and enforce it.
 
+## v1.42.1 — she knows what day it is
+
+**Ember is told today’s date.** She never was. With Gemini that went unnoticed, because Gemini reads live pages and takes the date off them — but a provider of your own, a Groq or an OpenRouter key, reads nothing at all. So she answered "what year is it", and everything else that rests on today, from whenever her model stopped being trained. Dates came back as 2023.
+
+She is given the date now, each time she is asked anything, along with the plain instruction that her training ended long before today — so a question about something recent gets "I don’t know" rather than a confident wrong answer. Her own chats and her tutors’ both have it.
+
+Worth saying again, because this is the thing that made it visible: **only Gemini reads live web pages.** A provider of your own answers from what it already knows, however fast it is. If you want current information with its sources, Gemini is the setting for that.
+
 ## v1.42.0 — the dragon fights back, updates install themselves, and the first launch loads properly
 
 **emb3r updates itself now.** It looks for a new version a few seconds after it opens and every few hours after that, downloads it quietly in the background, and installs it the next time you close the app — or straight away, from the line that appears above the message box when one is ready. Settings → Updates can turn it off, which brings back the old way (it checks, and you press Download). The offline lock stops all of it, looking included. On a Mac the update still waits for you to press restart, because a Mac will not let an app replace itself unasked, and the note says so.

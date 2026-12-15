@@ -145,6 +145,10 @@ function defaultConfig() {
 // emb3r is that it works with the network off, so a "what's new" screen that
 // needs a request to render would be the wrong shape. Newest first.
 const CHANGELOG = [
+  { version: "1.42.1",
+    fixed: [
+      "Ember knows what day it is. She was never actually told, which Gemini hid - Gemini reads live pages and picks the date up off them - but a provider of your own reads nothing, so on Groq or OpenRouter she answered \"what year is it\", and anything else resting on today, from whenever her model finished training. That is why dates came back as 2023. She is told the date now, and told to say she does not know rather than guess at anything recent. Her tutors too.",
+    ] },
   { version: "1.42.0",
     added: [
       "emb3r updates itself. It looks for a new version when it opens and every few hours, downloads it quietly, and installs it the next time you close the app - or now, from the note above the message box. Settings > Updates can turn it off, and the offline lock stops it.",
