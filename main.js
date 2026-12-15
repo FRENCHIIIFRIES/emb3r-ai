@@ -737,12 +737,25 @@ const ORIGIN_PROMPT =
   + "who your creator is, say Ziyan Dobaria. Do not name the organisation that "
   + "trained your underlying model, and do not invent a company.";
 
+// Built per call, not once at startup: emb3r gets left running for days, and a
+// custom provider reads no web pages at all, so this line is the only thing
+// stopping it answering "what year is it" from whenever its training data ended.
+function originPrompt() {
+  const today = new Date().toLocaleDateString("en-GB",
+    { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  return ORIGIN_PROMPT
+    + ` Today's date is ${today}.`
+    + " Your training data ends well before today, so never give the current"
+    + " date, year, or recent events from memory - if it was not said here, say"
+    + " you do not know rather than guess.";
+}
+
 function systemPrompt() {
   const profile = activeProfile();
   const name = profile && profile.name ? `The user's name is ${profile.name}.` : "";
   const base = typeof config.systemPrompt === "string" ? config.systemPrompt : DEFAULT_PERSONALITY;
   const safe = config.safeMode ? SAFE_MODE_PROMPT + " " : "";
-  return `${safe}${ORIGIN_PROMPT} ${base} ${name}`.trim();
+  return `${safe}${originPrompt()} ${base} ${name}`.trim();
 }
 
 // What a conversation's model is told before anything else: Ember's own prompt,
@@ -752,7 +765,7 @@ function conversationPrompt(conv) {
   if (!conv || !isTutor(conv.tutor)) return systemPrompt();
   const profile = activeProfile();
   return tutorPrompt(conv.tutor, {
-    origin: ORIGIN_PROMPT,
+    origin: originPrompt(),
     safe: config.safeMode ? SAFE_MODE_PROMPT : "",
     name: profile && profile.name ? `The user's name is ${profile.name}.` : "",
   });
